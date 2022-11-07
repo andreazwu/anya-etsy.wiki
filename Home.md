@@ -1,0 +1,18 @@
+## **Clone**: Etsy
+
+### **Features**: 
+Product Listings CRUD 
+Cart CRUD
+Reviews CRUD
+Search - by keyword
+Purchases(?) CRD
+Messaging(?)
+Favorites(?)
+
+### **Scorecard**: 
+https://docs.google.com/spreadsheets/d/135TQfuZG40FNupUeA3XLNe7uU7Vz9Y--NypAP7SfCkk/edit#gid=1927083016
+
+### **Github**: 
+https://github.com/andreazwu/EtsyClone
+
+### **Live Site**: 
