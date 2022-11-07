@@ -4,7 +4,7 @@
 * Product Listings CRUD 
 * Cart CRUD
 * Reviews CRUD
-* Search - by keyword
+* Search - by keyword CR
 * Purchases(?) CRD
 * Messaging(?)
 * Favorites(?)
