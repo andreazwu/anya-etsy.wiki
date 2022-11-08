@@ -89,27 +89,19 @@
 
 ### Add Products to Cart
 
-* As a logged in _or_ logged out user, I want to be able to view all listings on the homepage.
-  * When I'm on the `/` page:
-    * I can view all the listings.
-      * So that I can purchase the listings I like.
-
-* As a logged in _or_ logged out user, I want to be able to view the details of a specific listing.
+* As a logged in user, I want to be able to add products to the shopping cart.
   * When I'm on the `/listings/:id` page:
-    * I can view the details of the listing, as well as the associated reviews.
-      * If an item's remaining quantity is less than 5, it will appear as "low in stock".
-      * If an item's remaining quantity is 0, it will appear as "out of stock".
-      * If I am a logged in user, I can add this listing to my shopping cart.
-      * If I am not logged in, I will be prompted to log in if I wish to add item to cart.
+    * I can add the "in stock" product to my cart.
+      * So that I can purchase the product I like.
+      * Once I clicked the "add to cart" button, the product will be successfully added to my cart. There will be a success message showing on the product detail page "You added 1 item to your cart!"
+    * If I'm not logged in, the "add to cart" button will be replace with "login to purchase".
+      * you will not be able to add the product to the cart until you login.
+      * once you click "login to purchase" button, the "login" modal will show.
 
-* As a logged in user, I want to be able to view my listings by clicking on the "shop manager" icon.
-  * When I'm on the `/shop-manager` page:
-    * I can view all my listings.
+### Edit Products in Cart
 
-### Updating Listing
-
-* As a logged in user, I want to be able to edit my listing by clicking an Edit button on the "shop manager" page.
-  * When I'm on the `/shop-manager` page:
+* As a logged in user, I want to be able to edit my cart.
+  * When I'm on the `/cart` page:
     * I can click "Edit" to make permanent changes to a listing I have posted via a modal.
       * So that I can update information about my listing.
 
