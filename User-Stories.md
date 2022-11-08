@@ -45,7 +45,7 @@
     * I can write and submit a new product listing.
       * Including name, description, price, product photos, number in stock.
 
-### Viewing Listing
+### View Listing
 
 * As a logged in _or_ logged out user, I want to be able to view all listings on the homepage.
   * When I'm on the `/` page:
@@ -64,14 +64,14 @@
   * When I'm on the `/shop-manager` page:
     * I can view all my listings.
 
-### Updating Listing
+### Update Listing
 
 * As a logged in user, I want to be able to edit my listing by clicking an Edit button on the "shop manager" page.
   * When I'm on the `/shop-manager` page:
     * I can click "Edit" to make permanent changes to a listing I have posted via a modal.
       * So that I can update information about my listing.
 
-### Deleting Listing
+### Delete Listing
 
 * As a logged in user, I want to be able to delete my listing by clicking a Delete button on the "shop manager" page.
   * When I'm on the `/shop-manager` page:
@@ -104,10 +104,10 @@
 * As a logged in user, I want to be able to edit my cart.
   * When I'm on the `/cart` page:
     * I can click "-" or "+" sign to add or minus the quantity of the product.
-    * The subtotal for the product will change automatically according to the quantity 
-    * The minimum quantity of each product will be "1"
+    * The subtotal for the product will change automatically according to the quantity.
+    * The minimum quantity of each product is "1".
 
-### Deleting Product in Cart
+### Delete Products in Cart
 
 * As a logged in user, I want to be able to delete my product by clicking a "Remove" button in my cart.
   * When I'm on the `/cart` page:
@@ -122,12 +122,43 @@
 
 ### View Product Reviews
 
-* As a logged in or logged out user, I want to be able to view all the reviews for a product.
+* As a logged in _or logged out user, I want to be able to view all the reviews for a product.
   * When I'm on the `/listings/:id` page:
-    * I would like to be able to view all the reviews created for a product.
+    * I would like to be able to view the average star rating and all the reviews created for a product.
+      * So that I can make informed decisions before purchasing a product.
 
-### Add Product Review
+* As a logged in user, I want to be able to view my reviews by clicking on "my reviews" on the profile dropdown menu.
+  * When I'm on the `/my-reviews` page:
+    * I can view all my reviews.
 
-* As a logged in user, I want to be able to add a review to any product.
+### Add a Product Review
 
-* As a logged in user 
+* As a logged in user, I want to be able to leave a review to a product. (??? I have purchased)
+  * When I'm on the `/listings/:id` page: (??? `/my-purchases` page)
+    * If I'm not the owner of the product and if I have not already left a review for this product, I would like to be able to click on the "leave a review" button.
+      * A modal will show up to prompt me to leave a star rating between 1-5 stars, as well as leaving an optional comment.
+      * So other users could know my experiences with the product.
+
+
+### Update Product Review
+
+* As a logged in user, I want to be able to edit my review by clicking an Edit button on the "my reviews" page.
+  * When I'm on the `/my-reviews` page:
+    * I can click "Edit" to make permanent changes to a product review I have posted via a modal.
+      * So that I can update details of my review.
+
+### Delete Product Review
+
+* As a logged in user, I want to be able to delete my review by clicking a Delete button on the "my reviews" page.
+  * When I'm on the `/my-reviews` page:
+    * I can click "Delete" to permanently delete a product review I have posted.
+      * So that I can easily remove a product review if necessary.
+
+## Search
+
+### Search via Keywords
+
+* As a logged in _or_ logged out user, I want to be able to search product by keywords.
+  * When I type in a keyword into the search bar on the homepage:
+    * I would like to be redirected to a page displaying relevant products.
+      * So that I can narrow my search for a product using keywords.
