@@ -86,6 +86,7 @@
   * When I'm on the homepage or listing details page:
     * I would like to click on the cart icon and be directed to `/cart`.
       * So I can view all the products in my cart.
+      * The products in the shopping cart will persist between sessions.
 
 ### Add Products to Cart
 
@@ -102,14 +103,31 @@
 
 * As a logged in user, I want to be able to edit my cart.
   * When I'm on the `/cart` page:
-    * I can click "Edit" to make permanent changes to a listing I have posted via a modal.
-      * So that I can update information about my listing.
+    * I can click "-" or "+" sign to add or minus the quantity of the product.
+    * The subtotal for the product will change automatically according to the quantity 
+    * The minimum quantity of each product will be "1"
 
-### Deleting Listing
+### Deleting Product in Cart
 
-* As a logged in user, I want to be able to delete my listing by clicking a Delete button on the "shop manager" page.
-  * When I'm on the `/shop-manager` page:
-    * I can click "Delete" to permanently delete a listing I have posted.
-      * So that when I create a listing by accident, I can easily remove it.
+* As a logged in user, I want to be able to delete my product by clicking a "Remove" button in my cart.
+  * When I'm on the `/cart` page:
+    * I can click "Remove" to permanently delete a product in my cart.
+     
+### Check Out
 
+* When the shopping cart is checked out, the cart will be emptied, and the stock will be updated.
+* ???? When the shopping cart is checked out, logged in users will be directed to their purchase history page under "my purchases".
 
+## Reviews
+
+### View Product Reviews
+
+* As a logged in or logged out user, I want to be able to view all the reviews for a product.
+  * When I'm on the `/listings/:id` page:
+    * I would like to be able to view all the reviews created for a product.
+
+### Add Product Review
+
+* As a logged in user, I want to be able to add a review to any product.
+
+* As a logged in user 
