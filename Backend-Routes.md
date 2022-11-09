@@ -935,16 +935,16 @@ Delete an existing review.
     }
     ```
 
-## CARTS
+## CART ITEMS
 
-### Get all the products in the Current User's Cart
+### Get all the Current User's Cart Items
 
 Return all the products that the current user has added to their cart.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/carts/current
+  * URL: /api/cartItems/current
   * Body: none
 
 * Successful Response
@@ -955,7 +955,7 @@ Return all the products that the current user has added to their cart.
 
     ```json
     {
-      "Carts": [
+      "CartItems": [
         {
           "id": 1,
           "productId": 1,
@@ -979,14 +979,14 @@ Return all the products that the current user has added to their cart.
     }
     ```
 
-### Get all Carts a Product has been added to based on the Product's id
+### Get all <Cart Items> of a <Product based on the Product's id>
 
 Return all Carts a Product has been added to based on the Product's id.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/products/:productId/carts
+  * URL: /api/products/:productId/cartItems
   * Body: none
 
 * Successful Response: 
@@ -998,7 +998,7 @@ Return all Carts a Product has been added to based on the Product's id.
     ```json
     {
       "totalNumInCarts": 5,
-      "Carts": [
+      "CartItems": [
         {
           "productId": 1,
           "quantity": 1
@@ -1020,15 +1020,15 @@ Return all Carts a Product has been added to based on the Product's id.
     }
     ```
 
-### Create a Cart from a Product based on the Product's id
+### Create a <Cart Item> from a <Product based on the Product's id>
 
-Add a product to the logged in user's cart.
+Add a specific product to the logged in user's cart.
 
 * Require Authentication: true
-* Require proper authorization: Product must NOT belong to the current user
+* Require proper authorization: Product must NOT be listed by the current user
 * Request
   * Method: POST
-  * URL: /api/products/:productId/carts
+  * URL: /api/products/:productId/cartItems
   * Body:
 
     ```json
@@ -1054,8 +1054,7 @@ Add a product to the logged in user's cart.
       "updatedAt": "2021-11-19 20:39:36"
     }
     ```
----------
----------
+
 * Error response: Body validation errors
   * Status Code: 400
   * Headers:
@@ -1067,12 +1066,12 @@ Add a product to the logged in user's cart.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "endDate": "endDate cannot be on or before startDate"
+        "quantity": "Quantity must be greater than 0 and fewer than number of stock"
       }
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1080,45 +1079,27 @@ Add a product to the logged in user's cart.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-* Error response: Booking conflict
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+### Edit a Cart Item
 
-    ```json
-    {
-      "message": "Sorry, this spot is already booked for the specified dates",
-      "statusCode": 403,
-      "errors": {
-        "startDate": "Start date conflicts with an existing booking",
-        "endDate": "End date conflicts with an existing booking"
-      }
-    }
-    ```
-
-### Edit a Booking
-
-Update and return an existing booking.
+Update the quantity of a Cart Item.
 
 * Require Authentication: true
-* Require proper authorization: Booking must belong to the current user
+* Require proper authorization: Cart Item must have been added by the current user
 * Request
   * Method: PUT
-  * URL: /api/bookings/:bookingId
+  * URL: /api/cartItems/:cartItemId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
+      "quantity": 2
     }
     ```
 
@@ -1131,12 +1112,12 @@ Update and return an existing booking.
     ```json
     {
       "id": 1,
-      "spotId": 1,
-      "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
+      "userId": 1,
+      "productId": 2,
+      "orderId": None,
+      "quantity": 2,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1151,12 +1132,12 @@ Update and return an existing booking.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "endDate": "endDate cannot come before startDate"
+        "quantity": "Quantity must be greater than 0 and fewer than number in stock"
       }
     }
     ```
 
-* Error response: Couldn't find a Booking with the specified id
+* Error response: Couldn't find a Cart Item with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1164,51 +1145,20 @@ Update and return an existing booking.
 
     ```json
     {
-      "message": "Booking couldn't be found",
+      "message": "Cart Item couldn't be found",
       "statusCode": 404
     }
     ```
 
-* Error response: Can't edit a booking that's past the end date
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+### Delete a Cart Item
 
-    ```json
-    {
-      "message": "Past bookings can't be modified",
-      "statusCode": 403
-    }
-    ```
-
-* Error response: Booking conflict
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Sorry, this spot is already booked for the specified dates",
-      "statusCode": 403,
-      "errors": {
-        "startDate": "Start date conflicts with an existing booking",
-        "endDate": "End date conflicts with an existing booking"
-      }
-    }
-    ```
-
-### Delete a Booking
-
-Delete an existing booking.
+Delete an existing cart item.
 
 * Require Authentication: true
-* Require proper authorization: Booking must belong to the current user or the
-  Spot must belong to the current user
+* Require proper authorization: Cart Item must have been added by the current user 
 * Request
   * Method: DELETE
-  * URL: /api/bookings/:bookingId
+  * URL: /api/cartItems/:cartItemId
   * Body: none
 
 * Successful Response
@@ -1224,7 +1174,7 @@ Delete an existing booking.
     }
     ```
 
-* Error response: Couldn't find a Booking with the specified id
+* Error response: Couldn't find a Cart Item with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1232,35 +1182,22 @@ Delete an existing booking.
 
     ```json
     {
-      "message": "Booking couldn't be found",
+      "message": "Cart Item couldn't be found",
       "statusCode": 404
-    }
-    ```
-
-* Error response: Bookings that have been started can't be deleted
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Bookings that have been started can't be deleted",
-      "statusCode": 403
     }
     ```
 
 ## IMAGES
 
-### Delete a Spot Image
+### Delete a Product Image
 
-Delete an existing image for a Spot.
+Delete an existing image for a product listing.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Product must be listed by the current user
 * Request
   * Method: DELETE
-  * URL: /api/spot-images/:imageId
+  * URL: /api/product-images/:imageId
   * Body: none
 
 * Successful Response
@@ -1276,7 +1213,7 @@ Delete an existing image for a Spot.
     }
     ```
 
-* Error response: Couldn't find a Spot Image with the specified id
+* Error response: Couldn't find a Product Image with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1284,10 +1221,14 @@ Delete an existing image for a Spot.
 
     ```json
     {
-      "message": "Spot Image couldn't be found",
+      "message": "Product Image couldn't be found",
       "statusCode": 404
     }
     ```
+
+------?????------
+------?????------
+------?????------
 
 ### Delete a Review Image
 
@@ -1325,24 +1266,20 @@ Delete an existing image for a Review.
       "statusCode": 404
     }
     ```
+------?????------
+------?????------
+------?????------
 
-## Add Query Filters to Get All Spots
+## Add Query Filters to Get All Product Listings
 
-Return spots filtered by query parameters.
+Return products filtered by query parameters.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots
+  * URL: /api/products
   * Query Parameters
-    * page: integer, minimum: 0, maximum: 10, default: 0
-    * size: integer, minimum: 0, maximum: 20, default: 20
-    * minLat: decimal, optional
-    * maxLat: decimal, optional
-    * minLng: decimal, optional
-    * maxLng: decimal, optional
-    * minPrice: decimal, optional, minimum: 0
-    * maxPrice: decimal, optional, minimum: 0
+    * keyword: string
   * Body: none
 
 * Successful Response
@@ -1353,48 +1290,20 @@ Return spots filtered by query parameters.
 
     ```json
     {
-      "Spots":[
+      "Products":[
         {
           "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
+          "sellerId": 1,
+          "category": "Christmas",
+          "name": "Christmas Tree",
+          "description": "This is a very pretty Christmas Tree",
+          "price": 123.0,
+          "stock": 50,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
+          "avgRating": 4.5,
           "previewImage": "image url"
         }
-      ],
-      "page": 2,
-      "size": 25
-    }
-    ```
-
-* Error Response: Query parameter validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "page": "Page must be greater than or equal to 0",
-        "size": "Size must be greater than or equal to 0",
-        "maxLat": "Maximum latitude is invalid",
-        "minLat": "Minimum latitude is invalid",
-        "minLng": "Maximum longitude is invalid",
-        "maxLng": "Minimum longitude is invalid",
-        "minPrice": "Maximum price must be greater than or equal to 0",
-        "maxPrice": "Minimum price must be greater than or equal to 0"
-      }
+      ]
     }
     ```
