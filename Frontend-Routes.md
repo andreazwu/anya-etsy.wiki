@@ -4,7 +4,7 @@
 
 This page displays a randomized selection of products.
 
-## Product Details Page `/products/:id`
+## Product Details `/products/:id`
 
 This page displays the details of one product.
 
