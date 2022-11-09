@@ -41,7 +41,7 @@
 ### Create Listing
 
 * As a logged in user, I want to be able to post new product listing.
-  * When I'm on the `/new-listing` page:
+  * When I'm on the `/new-product` page:
     * I can write and submit a new product listing.
       * Including name, description, price, product photos, number in stock.
 
@@ -53,7 +53,7 @@
       * So that I can purchase the listings I like.
 
 * As a logged in _or_ logged out user, I want to be able to view the details of a specific listing.
-  * When I'm on the `/listings/:id` page:
+  * When I'm on the `/products/:id` page:
     * I can view the details of the listing, as well as the associated reviews.
       * If an item's remaining quantity is less than 5, it will appear as "low in stock".
       * If an item's remaining quantity is 0, it will appear as "out of stock".
@@ -91,7 +91,7 @@
 ### Add Products to Cart
 
 * As a logged in user, I want to be able to add products to the shopping cart.
-  * When I'm on the `/listings/:id` page:
+  * When I'm on the `/products/:id` page:
     * I can add the "in stock" product to my cart.
       * So that I can purchase the product I like.
       * Once I clicked the "add to cart" button, the product will be successfully added to my cart. There will be a success message showing on the product detail page "You added 1 item to your cart!"
@@ -123,7 +123,7 @@
 ### View Product Reviews
 
 * As a logged in _or logged out user, I want to be able to view all the reviews for a product.
-  * When I'm on the `/listings/:id` page:
+  * When I'm on the `/products/:id` page:
     * I would like to be able to view the average star rating and all the reviews created for a product.
       * So that I can make informed decisions before purchasing a product.
 
@@ -134,7 +134,7 @@
 ### Add a Product Review
 
 * As a logged in user, I want to be able to leave a review to a product. (??? I have purchased)
-  * When I'm on the `/listings/:id` page: (??? `/my-purchases` page)
+  * When I'm on the `/products/:id` page: (??? `/my-purchases` page)
     * If I'm not the owner of the product and if I have not already left a review for this product, I would like to be able to click on the "leave a review" button.
       * A modal will show up to prompt me to leave a star rating between 1-5 stars, as well as leaving an optional comment.
       * So other users could know my experiences with the product.
