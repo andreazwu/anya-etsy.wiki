@@ -1,2 +1,2 @@
 
-![dbschema](https://user-images.githubusercontent.com/17817050/200921888-7ade9f78-b88b-418e-9435-1f4ac5b76c64.png)
+![Copy of Etzy by nannan](https://user-images.githubusercontent.com/104793402/200928333-f3d04067-5116-4fa2-93f3-6148a3767fd2.png)
