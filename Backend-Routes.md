@@ -295,7 +295,7 @@ Returns all the products listed (created) by the current user.
     }
     ```
 
-### Get details of a Product Listing from an id
+### Get details of a Product from an id
 
 Returns the details of a product specified by its id.
 
@@ -395,7 +395,7 @@ Creates and returns a new product.
       "price": 123.0,
       "stock": 50,
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -414,29 +414,27 @@ Creates and returns a new product.
           "name": "Name is required",
           "description": "Description is required",
           "price": "Price is required (number more than 0)",
-          "stock": "Stock is required (number more than 0)",
+          "stock": "Stock is required (number more than 0)"
       }
     }
     ```
----------------------
----------------------
-### Add an Image to a Spot based on the Spot's id
 
-Create and return a new image for a spot specified by id.
+### Add an Image to a Product based on the Product's id
+
+Create and return a new image for a product specified by id.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Product must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/images
+  * URL: /api/products/:productId/images
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "url": "image url",
-      "preview": true
+      "url": "image url"
     }
     ```
 
@@ -449,12 +447,11 @@ Create and return a new image for a spot specified by id.
     ```json
     {
       "id": 1,
-      "url": "image url",
-      "preview": true
+      "url": "image url"
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -462,35 +459,31 @@ Create and return a new image for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Edit a Spot
+### Edit a Product Listing
 
-Updates and returns an existing spot.
+Updates and returns an existing product.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Product must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/spots/:spotId
+  * URL: /api/products/:productId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
+      "category": "Christmas",
+      "name": "Christmas Tree",
+      "description": "This is a very pretty Christmas Tree",
+      "price": 123.0,
+      "stock": 50
     }
     ```
 
@@ -503,16 +496,11 @@ Updates and returns an existing spot.
     ```json
     {
       "id": 1,
-      "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
+      "category": "Christmas",
+      "name": "Christmas Tree",
+      "description": "This is a very pretty Christmas Tree",
+      "price": 123.0,
+      "stock": 50,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
     }
@@ -529,20 +517,16 @@ Updates and returns an existing spot.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
+          "category": "Category is required",
+          "name": "Name is required",
+          "description": "Description is required",
+          "price": "Price is required (number more than 0)",
+          "stock": "Stock is required (number more than 0)"
       }
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -555,15 +539,15 @@ Updates and returns an existing spot.
     }
     ```
 
-### Delete a Spot
+### Delete a Product Listing
 
-Deletes an existing spot.
+Deletes an existing product.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Product must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/spots/:spotId
+  * URL: /api/products/:productId
   * Body: none
 
 * Successful Response
@@ -579,7 +563,7 @@ Deletes an existing spot.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -587,7 +571,7 @@ Deletes an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
@@ -616,8 +600,8 @@ Returns all the reviews written by the current user.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "productId": 1,
+          "review": "This is an awesome Christmas Tree!",
           "stars": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
@@ -626,17 +610,14 @@ Returns all the reviews written by the current user.
             "firstName": "John",
             "lastName": "Smith"
           },
-          "Spot": {
+          "Product": {
             "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
+            "sellerId": 1,
+            "category": "Christmas",
+            "name": "Christmas Tree",
+            "description": "This is a very pretty Christmas Tree",
+            "price": 123.0,
+            "stock": 50,
             "previewImage": "image url"
           },
           "ReviewImages": [
@@ -650,14 +631,14 @@ Returns all the reviews written by the current user.
     }
     ```
 
-### Get all Reviews by a Spot's id
+### Get all Reviews by a Product's id
 
-Returns all the reviews that belong to a spot specified by id.
+Returns all the reviews that belong to a product specified by id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/products/:productId/reviews
   * Body: none
 
 * Successful Response
@@ -672,11 +653,9 @@ Returns all the reviews that belong to a spot specified by id.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "productId": 1,
+          "review": "This is an awesome Christmas Tree!",
           "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
           "User": {
             "id": 1,
             "firstName": "John",
@@ -693,7 +672,7 @@ Returns all the reviews that belong to a spot specified by id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -701,26 +680,26 @@ Returns all the reviews that belong to a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Create a Review for a Spot based on the Spot's id
+### Create a Review for a Product based on the Product's id
 
-Create and return a new review for a spot specified by id.
+Create and return a new review for a product specified by id.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/products/:productId/reviews
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome Christmas Tree!",
       "stars": 5,
     }
     ```
@@ -735,8 +714,8 @@ Create and return a new review for a spot specified by id.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
+      "productId": 1,
+      "review": "This was an awesome Christmas Tree!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
@@ -760,7 +739,7 @@ Create and return a new review for a spot specified by id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -768,12 +747,12 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-* Error response: Review from the current user already exists for the Spot
+* Error response: Review from the current user already exists for the Product
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -781,11 +760,14 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "User already has a review for this spot",
+      "message": "User already has a review for this product",
       "statusCode": 403
     }
     ```
-
+---------???????-----------
+---------???????-----------
+---------???????-----------
+---------???????-----------
 ### Add an Image to a Review based on the Review's id
 
 Create and return a new image for a review specified by id.
@@ -844,6 +826,9 @@ Create and return a new image for a review specified by id.
       "statusCode": 403
     }
     ```
+---------???????-----------
+---------???????-----------
+---------???????-----------
 
 ### Edit a Review
 
@@ -860,7 +845,7 @@ Update and return an existing review.
 
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome Christmas Tree!",
       "stars": 5,
     }
     ```
@@ -875,8 +860,8 @@ Update and return an existing review.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
+      "productId": 1,
+      "review": "This was an awesome Christmas Tree!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
@@ -950,16 +935,16 @@ Delete an existing review.
     }
     ```
 
-## BOOKINGS
+## CARTS
 
-### Get all of the Current User's Bookings
+### Get all the products in the Current User's Cart
 
-Return all the bookings that the current user has made.
+Return all the products that the current user has added to their cart.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/bookings/current
+  * URL: /api/carts/current
   * Body: none
 
 * Successful Response
@@ -970,26 +955,23 @@ Return all the bookings that the current user has made.
 
     ```json
     {
-      "Bookings": [
+      "Carts": [
         {
           "id": 1,
-          "spotId": 1,
-          "Spot": {
+          "productId": 1,
+          "Product": {
             "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
+            "sellerId": 1,
+            "category": "Christmas",
+            "name": "Christmas Tree",
+            "description": "This is a pretty Christmas Tree.",
+            "price": 123.0,
+            "stock": 50,
             "previewImage": "image url"
           },
           "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
+          "orderId": None,
+          "quantity": 1,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         }
@@ -997,17 +979,17 @@ Return all the bookings that the current user has made.
     }
     ```
 
-### Get all Bookings for a Spot based on the Spot's id
+### Get all Carts a Product has been added to based on the Product's id
 
-Return all the bookings for a spot specified by id.
+Return all Carts a Product has been added to based on the Product's id.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId/bookings
+  * URL: /api/products/:productId/carts
   * Body: none
 
-* Successful Response: If you ARE NOT the owner of the spot.
+* Successful Response: 
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
@@ -1015,44 +997,17 @@ Return all the bookings for a spot specified by id.
 
     ```json
     {
-      "Bookings": [
+      "totalNumInCarts": 5,
+      "Carts": [
         {
-          "spotId": 1,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20"
+          "productId": 1,
+          "quantity": 1
         }
       ]
     }
     ```
 
-* Successful Response: If you ARE the owner of the spot.
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Bookings": [
-        {
-          "User": {
-            "id": 2,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "id": 1,
-          "spotId": 1,
-          "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Product with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1060,26 +1015,25 @@ Return all the bookings for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Create a Booking from a Spot based on the Spot's id
+### Create a Cart from a Product based on the Product's id
 
-Create and return a new booking from a spot specified by id.
+Add a product to the logged in user's cart.
 
 * Require Authentication: true
-* Require proper authorization: Spot must NOT belong to the current user
+* Require proper authorization: Product must NOT belong to the current user
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/bookings
+  * URL: /api/products/:productId/carts
   * Body:
 
     ```json
     {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
+      "quantity": 1
     }
     ```
 
@@ -1092,15 +1046,16 @@ Create and return a new booking from a spot specified by id.
     ```json
     {
       "id": 1,
-      "spotId": 1,
-      "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
+      "userId": 1,
+      "productId": 2,
+      "orderId": None,
+      "quantity": 1,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
     ```
-
+---------
+---------
 * Error response: Body validation errors
   * Status Code: 400
   * Headers:
