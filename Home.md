@@ -8,6 +8,7 @@
 * Purchases(?) CRD
 * Messaging(?)
 * Favorites(?)
+* Store(?)
 
 ### **Scorecard**: 
 https://docs.google.com/spreadsheets/d/135TQfuZG40FNupUeA3XLNe7uU7Vz9Y--NypAP7SfCkk/edit#gid=1927083016
