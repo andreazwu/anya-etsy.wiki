@@ -325,7 +325,6 @@ Returns the details of a product specified by its id.
       "numReviews": 5,
       "avgRating": 4.5,
       "SalesNumber": 15,
-      "StoreName": "Narnia",
       "ProductImages": [
         {
           "id": 1,
@@ -338,8 +337,7 @@ Returns the details of a product specified by its id.
       ],
       "Seller": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith"
+        "username": "AnyaTuTu"
       }
     }
     ```
