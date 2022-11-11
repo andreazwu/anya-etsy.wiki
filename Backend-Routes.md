@@ -976,10 +976,13 @@ Return all the products that the current user has added to their cart.
       ]
     }
     ```
+-----????-----
+-----????-----
+-----????-----
+-----????-----
+### Get all Cart Items of a Product based on the Product's id
 
-### Get all <Cart Items> of a <Product based on the Product's id>
-
-Return all Carts a Product has been added to based on the Product's id.
+Return all Carts a Product has been added to based on the Product's id. Showing how many people have added this item to their cart.
 
 * Require Authentication: true
 * Request
@@ -1017,8 +1020,13 @@ Return all Carts a Product has been added to based on the Product's id.
       "statusCode": 404
     }
     ```
+-----????-----
+-----????-----
+-----????-----
+-----????-----
 
-### Create a <Cart Item> from a <Product based on the Product's id>
+
+### Create a Cart Item from a Product based on the Product's id
 
 Add a specific product to the logged in user's cart.
 
