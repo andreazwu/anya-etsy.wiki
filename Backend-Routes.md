@@ -1203,7 +1203,7 @@ Delete an existing image for a product listing.
 * Require proper authorization: Product must be listed by the current user
 * Request
   * Method: DELETE
-  * URL: /api/product-images/:imageId
+  * URL: /api/images/:imageId
   * Body: none
 
 * Successful Response
