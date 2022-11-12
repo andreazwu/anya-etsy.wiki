@@ -250,8 +250,6 @@ Returns all the Products.
           "description": "This is a very pretty Christmas Tree",
           "price": 123.0,
           "stock": 50,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
           "avgRating": 4.5,
           "previewImage": "image url"
         }
@@ -286,8 +284,6 @@ Returns all the products listed (created) by the current user.
           "description": "This is a very pretty Christmas Tree",
           "price": 123.0,
           "stock": 50,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
           "avgRating": 4.5,
           "previewImage": "image url"
         }
@@ -320,8 +316,6 @@ Returns the details of a product specified by its id.
       "description": "This is a very pretty Christmas Tree",
       "price": 123.0,
       "stock": 50,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
       "numReviews": 5,
       "avgRating": 4.5,
       "SalesNumber": 15,
@@ -391,9 +385,7 @@ Creates and returns a new product.
       "name": "Christmas Tree",
       "description": "This is a very pretty Christmas Tree",
       "price": 123.0,
-      "stock": 50,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "stock": 50
     }
     ```
 
@@ -498,9 +490,7 @@ Updates and returns an existing product.
       "name": "Christmas Tree",
       "description": "This is a very pretty Christmas Tree",
       "price": 123.0,
-      "stock": 50,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "stock": 50
     }
     ```
 
