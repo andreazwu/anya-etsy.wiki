@@ -866,8 +866,7 @@ Update and return an existing review.
       "productId": 1,
       "review": "This was an awesome Christmas Tree!",
       "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "createdAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -974,8 +973,7 @@ Return all the products that the current user has added to their cart.
           },
           "userId": 2,
           "orderId": None,
-          "quantity": 1,
-          "createdAt": "2021-11-19 20:39:36"
+          "quantity": 1
         }
       ]
     }
@@ -1059,8 +1057,7 @@ Add a specific product to the logged in user's cart.
       "userId": 1,
       "productId": 2,
       "orderId": None,
-      "quantity": 1,
-      "createdAt": "2021-11-19 20:39:36"
+      "quantity": 1
     }
     ```
 
@@ -1124,8 +1121,7 @@ Update the quantity of a Cart Item.
       "userId": 1,
       "productId": 2,
       "orderId": None,
-      "quantity": 2,
-      "createdAt": "2021-11-19 20:39:36"
+      "quantity": 2
     }
     ```
 
@@ -1307,7 +1303,6 @@ Return products filtered by query parameters.
           "description": "This is a very pretty Christmas Tree",
           "price": 123.0,
           "stock": 50,
-          "createdAt": "2021-11-19 20:39:36",
           "avgRating": 4.5,
           "previewImage": "image url"
         }
