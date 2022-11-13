@@ -1090,6 +1090,19 @@ Add a specific product to the logged in user's cart.
     }
     ```
 
+* Error response: Current user cannot be the seller of the product to add it to their cart.
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "You can not add your own product to cart",
+      "statusCode": 400
+    }
+    ```
+
 ### Edit a Cart Item
 
 Update the quantity of a Cart Item.
