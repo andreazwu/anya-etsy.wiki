@@ -250,7 +250,6 @@ Returns all the Products.
           "description": "This is a very pretty Christmas Tree",
           "price": 123.0,
           "stock": 50,
-          "avgRating": 4.5,
           "previewImage": "image url"
         }
       ]
@@ -1247,6 +1246,8 @@ Return products filtered by query parameters.
           "price": 123.0,
           "stock": 50,
           "avgRating": 4.5,
+          "numReviews": 8,
+          "storeName": "AnyaTuTu",
           "previewImage": "image url"
         }
       ]
