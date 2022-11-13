@@ -617,7 +617,6 @@ Returns all the reviews written by the current user.
           "review": "This is an awesome Christmas Tree!",
           "stars": 5,
           "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
           "User": {
             "id": 1,
             "firstName": "John",
@@ -730,8 +729,7 @@ Create and return a new review for a product specified by id.
       "productId": 1,
       "review": "This was an awesome Christmas Tree!",
       "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "createdAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -985,8 +983,7 @@ Return all the products that the current user has added to their cart.
           "userId": 2,
           "orderId": None,
           "quantity": 1,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "createdAt": "2021-11-19 20:39:36"
         }
       ]
     }
@@ -1071,8 +1068,7 @@ Add a specific product to the logged in user's cart.
       "productId": 2,
       "orderId": None,
       "quantity": 1,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "createdAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1137,8 +1133,7 @@ Update the quantity of a Cart Item.
       "productId": 2,
       "orderId": None,
       "quantity": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "createdAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1321,7 +1316,6 @@ Return products filtered by query parameters.
           "price": 123.0,
           "stock": 50,
           "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
           "avgRating": 4.5,
           "previewImage": "image url"
         }
