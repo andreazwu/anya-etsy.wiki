@@ -436,7 +436,7 @@ Create and return a new image for a product specified by id.
 
     ```json
     {
-      "id": 1,
+      "product_id": 1,
       "url": "image url"
     }
     ```
@@ -451,6 +451,19 @@ Create and return a new image for a product specified by id.
     {
       "message": "Product couldn't be found",
       "statusCode": 404
+    }
+    ```
+
+* Error response: Current user is not the seller of this product
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "You are not the seller of this product",
+      "statusCode": 403
     }
     ```
 
@@ -522,11 +535,23 @@ Updates and returns an existing product.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Product couldn't be found",
       "statusCode": 404
     }
     ```
 
+* Error response: Current user is not the seller of this product
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "You are not the seller of this product",
+      "statusCode": 403
+    }
+    ```
 ### Delete a Product Listing
 
 Deletes an existing product.
