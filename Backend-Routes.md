@@ -308,32 +308,24 @@ Returns the details of a product specified by its id.
   * Body:
 
     ```json
+[
     {
-      "id": 1,
-      "sellerId": 1,
-      "category": "Christmas",
-      "name": "Christmas Tree",
-      "description": "This is a very pretty Christmas Tree",
-      "price": 123.0,
-      "stock": 50,
-      "numReviews": 5,
-      "avgRating": 4.5,
-      "SalesNumber": 15,
-      "ProductImages": [
-        {
-          "id": 1,
-          "url": "image url"
-        },
-        {
-          "id": 2,
-          "url": "image url"
-        }
-      ],
-      "Seller": {
+        "avgRating": 5.0,
+        "category": "Halloween",
+        "description": "A scary and fun sign for your coffee bar for Halloween!! It's about 12x23 inches in size. No other accessories included",
         "id": 1,
-        "username": "AnyaTuTu"
-      }
+        "name": "Witches brew coffee house sign, coffee bar sign, Halloween sign, fall sign, coffee sign, witch sign, gift, PREORDER",
+        "numReviews": 1,
+        "price": "75.10",
+        "productImages": [
+            "https://i.etsystatic.com/16985177/r/il/6ca93a/3417627453/il_794xN.3417627453_omqu.jpg"
+        ],
+        "salesNumber": 639,
+        "seller": "AnyaHoliday",
+        "sellerId": 1,
+        "stock": 5
     }
+]
     ```
 
 * Error response: Couldn't find a Product with the specified id
