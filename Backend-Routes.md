@@ -1204,6 +1204,19 @@ Delete an existing cart item.
     }
     ```
 
+* Error response: Couldn't find a Cart Item with the specified id
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "You are not the owner of this cart item",
+      "statusCode": 400
+    }
+    ```
+
 ## IMAGES
 
 ### Delete a Product Image
