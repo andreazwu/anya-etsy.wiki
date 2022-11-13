@@ -308,7 +308,7 @@ Returns the details of a product specified by its id.
   * Body:
 
     ```json
-[
+
     {
         "avgRating": 5.0,
         "category": "Halloween",
@@ -325,7 +325,7 @@ Returns the details of a product specified by its id.
         "sellerId": 1,
         "stock": 5
     }
-]
+
     ```
 
 * Error response: Couldn't find a Product with the specified id
