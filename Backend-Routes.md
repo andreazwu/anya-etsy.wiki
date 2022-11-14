@@ -297,7 +297,7 @@ Returns the details of a product specified by its id.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/products/:productId
+  * URL: /api/products/:product_id
   * Body: none
 
 * Successful Response
@@ -408,7 +408,7 @@ Create and return a new image for a product specified by id.
 * Require proper authorization: Product must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/products/:productId/images
+  * URL: /api/products/:product_id/images
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -466,7 +466,7 @@ Updates and returns an existing product.
 * Require proper authorization: Product must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/products/:productId
+  * URL: /api/products/:product_id
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -551,7 +551,7 @@ Deletes an existing product.
 * Require proper authorization: Product must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/products/:productId
+  * URL: /api/products/:product_id
   * Body: none
 
 * Successful Response
@@ -641,7 +641,7 @@ Returns all the reviews that belong to a product specified by id.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/products/:productId/reviews
+  * URL: /api/products/:product_id/reviews
   * Body: none
 
 * Successful Response
@@ -695,7 +695,7 @@ Create and return a new review for a product specified by id.
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/products/:productId/reviews
+  * URL: /api/products/:product_id/reviews
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -778,7 +778,7 @@ Create and return a new image for a review specified by id.
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/reviews/:reviewId/images
+  * URL: /api/reviews/:review_id/images
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -840,7 +840,7 @@ Update and return an existing review.
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/reviews/:reviewId
+  * URL: /api/reviews/:review_id
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -907,7 +907,7 @@ Delete an existing review.
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/reviews/:reviewId
+  * URL: /api/reviews/:review_id
   * Body: none
 
 * Successful Response
@@ -945,7 +945,7 @@ Return all the products that the current user has added to their cart.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/cartItems/current
+  * URL: /api/cart_items/current
   * Body: none
 
 * Successful Response
@@ -988,7 +988,7 @@ Return all Carts a Product has been added to based on the Product's id. Showing 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/products/:productId/cartItems
+  * URL: /api/products/:product_id/cart_items
   * Body: none
 
 * Successful Response: 
@@ -1035,7 +1035,7 @@ Add a specific product to the logged in user's cart.
 * Require proper authorization: Product must NOT be listed by the current user
 * Request
   * Method: POST
-  * URL: /api/products/:productId/cartItems
+  * URL: /api/products/:product_id/cart_items
   * Body:
 
     ```json
@@ -1110,7 +1110,7 @@ Update the quantity of a Cart Item.
 * Require proper authorization: Cart Item must have been added by the current user
 * Request
   * Method: PUT
-  * URL: /api/cartItems/:cartItemId
+  * URL: /api/cart_items/:cart_item_id
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -1174,7 +1174,7 @@ Delete an existing cart item.
 * Require proper authorization: Cart Item must have been added by the current user 
 * Request
   * Method: DELETE
-  * URL: /api/cartItems/:cartItemId
+  * URL: /api/cart_items/:cart_item_id
   * Body: none
 
 * Successful Response
@@ -1212,6 +1212,41 @@ Delete an existing cart item.
     ```json
     {
       "message": "You are not the owner of this cart item",
+      "statusCode": 400
+    }
+    ```
+
+### Checkout all the Current User's Cart Items
+
+Checkout all the products that the current user has added to their cart.
+
+* Require Authentication: true
+* Request
+  * Method: DELETE
+  * URL: /api/cart_items/checkout
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "these items have been purchased: 
+        [{'product_id': 7, 'name': 'Christmas Tree', 'quantity': 3}]"
+    }
+    ```
+* Error response: Product does not have enough stock
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "errors": "not enough stock for product: {product name}",
       "statusCode": 400
     }
     ```
