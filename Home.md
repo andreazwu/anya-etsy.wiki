@@ -1,4 +1,4 @@
-## **Clone**: Etsy
+## Anya - An Etsy Clone
 
 ### **Features**: 
 * Product Listings CRUD 
