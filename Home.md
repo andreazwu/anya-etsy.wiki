@@ -6,7 +6,7 @@
 * Reviews CRUD
 * Search - by keyword CR
 * Category - recommend random item in each category
------ future features -----
+* ----- (future features) -----
 * Purchase history(?) CRD
 * Messaging(?)
 * Favorites(?)
